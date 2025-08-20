@@ -1,0 +1,259 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Auth {
+  """JWT access token"""
+  accessToken: JWT!
+
+  """JWT refresh token"""
+  refreshToken: JWT!
+  user: User!
+}
+
+input ChangePasswordInput {
+  newPassword: String!
+  oldPassword: String!
+}
+
+input CreateExperienceInput {
+  address: String!
+  endDate: DateTime
+  startDate: DateTime!
+  workName: String!
+}
+
+input CreateInput {
+  account: String!
+  address: String!
+  age: Int!
+  gender: Gender!
+  name: String!
+  status: Boolean!
+}
+
+input CreateSkillInput {
+  description: String!
+  managerId: [Int!]
+  name: String!
+}
+
+input CreateUnitInput {
+  name: String!
+  number: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Experience {
+  address: String!
+  createDate: DateTime!
+  endDate: DateTime!
+  id: ID!
+  manager: UserManage
+  startDate: DateTime!
+  workName: String!
+}
+
+"""用户性别"""
+enum Gender {
+  """女性"""
+  FEMALE
+
+  """男性"""
+  MALE
+}
+
+"""
+A field whose value is a JSON Web Token (JWT): https://jwt.io/introduction.
+"""
+scalar JWT
+
+input LoginInput {
+  password: String!
+  username: String!
+}
+
+type Mutation {
+  changePassword(data: ChangePasswordInput!): User!
+  createExperience(createExperienceInput: CreateExperienceInput!, userManageId: Int!): Experience!
+  createSkill(createSkill: CreateSkillInput!): SKillType!
+  createUnit(createUnit: CreateUnitInput!): UnitType!
+  createUserManage(createUserManageInput: CreateInput!): UserManage!
+  delete(account: String!): UserManage!
+  deleteExperience(id: Int!): Experience!
+  deleteSkill(id: Int!): SKillType!
+  deleteUnit(id: Int!): UnitType!
+  login(data: LoginInput!): Auth!
+  refreshToken(token: JWT!): Token!
+  signup(data: SignupInput!): Auth!
+  updateExperience(updateExperience: UpdateExperienceInput!): Experience!
+  updateSkill(updateSkill: UpdateSkillInput!): SKillType!
+  updateUnit(updateUnit: UpdateUnitInput!): UnitType!
+  updateUser(data: UpdateUserInput!): User!
+  updateUserManage(updateUserManageInput: UpdateInput!): UserManage!
+}
+
+type Query {
+  getExperience(search: SearchExperienceInput): [Experience!]!
+  getSkills(search: SearchSkillInput): [SKillType!]!
+  getUnits(search: SearchUnitInput): [UnitType!]!
+  getuser(search: SearchInput): [UserManage!]!
+  hello(name: String!): String!
+  helloWorld: String!
+  me: User!
+}
+
+"""User role"""
+enum Role {
+  ADMIN
+  DIRECTIOR
+  DOCTOR
+  USER
+}
+
+type SKillType {
+  createdDate: DateTime!
+  description: String!
+  id: Int!
+  manager: [UserManage!]
+  name: String!
+}
+
+input SearchExperienceInput {
+  address: String
+  workName: String
+}
+
+input SearchInput {
+  account: String
+  name: String
+}
+
+input SearchSkillInput {
+  description: String
+  name: String
+}
+
+input SearchUnitInput {
+  name: String
+  number: String
+}
+
+input SignupInput {
+  departmentId: Int
+  password: String!
+  username: String!
+}
+
+type Token {
+  """JWT access token"""
+  accessToken: JWT!
+
+  """JWT refresh token"""
+  refreshToken: JWT!
+}
+
+type UnitType {
+  createdDate: DateTime!
+  id: Int!
+  manager: UserManage
+  name: String!
+  number: String!
+}
+
+input UpdateExperienceInput {
+  address: String
+  endDate: DateTime
+  id: Int!
+  managerId: Int
+  startDate: DateTime
+  workName: String
+}
+
+input UpdateInput {
+  account: String
+  address: String
+  age: Int
+  gender: Gender
+  name: String
+  skillIds: [Int!]
+  status: Boolean
+  unitId: Int
+}
+
+input UpdateSkillInput {
+  description: String
+  id: Int!
+  managerId: [Int!]
+  name: String
+}
+
+input UpdateUnitInput {
+  id: Int!
+  name: String
+  number: String
+}
+
+input UpdateUserInput {
+  address: String
+  age: Int
+  email: String
+  gender: Int
+  introduction: String
+  isAdmin: Boolean
+  isEnable: Boolean
+  job_number: Int
+  marital: Int
+  nationality: String
+  qualification: String
+  realname: String
+  role: Role
+  telephone: String
+  working_year: Int
+}
+
+type User {
+  address: String
+  age: Int
+
+  """Identifies the date and time when the object was created."""
+  createdAt: DateTime!
+  email: String
+  firstname: String
+  gender: Int
+  id: ID!
+  introduction: String
+  isAdmin: Boolean
+  isEnable: Boolean
+  job_number: Int
+  lastname: String
+  marital: Int
+  nationality: String
+  qualification: String
+  realname: String!
+  role: Role!
+  telephone: String
+
+  """Identifies the date and time when the object was last updated."""
+  updatedAt: DateTime!
+  username: String!
+  uuid: String!
+  working_year: Int
+}
+
+type UserManage {
+  account: String!
+  address: String!
+  age: Int!
+  createdDate: DateTime!
+  gender: Gender!
+  id: ID!
+  name: String!
+  skills: [SKillType!]
+  status: Boolean!
+  unit: UnitType
+}
