@@ -136,7 +136,7 @@ export default function Experience() {
   const handleCreateSubmit = () => {
     createForm.validateFields().then((values) => {
       const addressArray = values.addressArray || [];
-      const address = addressArray.reduce((acc: any, code: any, index: number) => {
+      const address = addressArray.reduce((acc, code, index) => {
         const areaLevel =
           index === 0
             ? areaList.province_list
